@@ -13,7 +13,7 @@ AutoSeller https://steamcommunity.com/sharedfiles/filedetails/?id=1440321094 기
 체인 규칙은 뭔지 몰라서 안가져옴.
 원본 모드에다가 패치하는거니 AutoSeller 모드가 있을것
 	</description>
-	<modVersion >1.0.0</modVersion>
+	<modVersion >1.0.26</modVersion>
   <modDependencies>
 		<li>
 				<packageId>brrainz.harmony</packageId>
