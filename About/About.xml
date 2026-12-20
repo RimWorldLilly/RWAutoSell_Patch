@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>AutoSellerPatch</name>
-	<author>Lilly</author>
-	<supportedVersions>
-		<li>1.6</li>
-	</supportedVersions>
-	<packageId>Lilly.AutoSellerPatch</packageId>
-	<description>
-AutoSeller https://steamcommunity.com/sharedfiles/filedetails/?id=1440321094 기능 패치.
-신규 지도 생성시 자동으로 마지막 지도 규칙을 가져옴.
-거주지가 전부 날아가도, 마지막 지도 규칙을 임시보관해서, 신규 지도에 규칙을 삽입해줌.
-체인 규칙은 뭔지 몰라서 안가져옴.
-원본 모드에다가 패치하는거니 AutoSeller 모드가 있을것
-	</description>
-	<modVersion >1.0.26</modVersion>
+  <name>Auto Seller Patch</name>
+  <author>Lilly</author>
+  <packageId>Lilly.AutoSellerPatch</packageId>
+  <url>https://github.com/RimWorldLilly/RWAutoSell_Patch</url>
+  <supportedVersions><li>1.6</li></supportedVersions>
+  <description>Auto Seller의 지도별 규칙 처리와 규칙 이전 기능을 보완하는 RimWorld 1.6용 패치입니다. 원본 Auto Seller를 대체하지 않으며, 원본 모드가 설치되어 있어야 작동합니다.
+
+[주요 기능]
+• 지도 제한 완화: Auto Seller의 지도 컴포넌트 갱신, 규칙 창 초기화, 지도 생성·제거 및 일부 규칙 수량 계산 경로에서 플레이어 정착지 여부를 확인하는 조건을 조정합니다. 이를 통해 원본 Auto Seller의 일부 기능이 플레이어 정착지 맵에만 묶이지 않도록 보완합니다.
+• 지도 전환 시 규칙 보관: 게임 로드와 지도 생성·제거 과정에서 현재 사용하던 Auto Seller 규칙 목록을 임시 목록으로 보관하고, 새 지도에 규칙을 다시 반영할 수 있도록 처리합니다.
+• 수동 규칙 복사/가져오기: 모드 옵션의 '목록 복사하기'는 현재 지도 ASMapComp의 규칙을 깊은 복사하여 보관합니다. '목록 가져오기'는 보관된 규칙을 현재 지도의 규칙 목록에 복사해 추가합니다. 기존 규칙을 자동으로 지우고 교체하는 기능은 아닙니다.
+• 디버그 및 보조 토글: 설정 창에서 디버그 로그와 ASAITog 옵션을 조절할 수 있습니다.
+
+[제한 및 의존성]
+• 원본 Auto Seller의 규칙 데이터 구조를 이용하므로 Auto Seller(Supes.AutoSeller.Core)가 필요합니다. Harmony도 필요합니다.
+• 규칙 목록 복사 기능은 ASRule 목록을 대상으로 합니다. 원본 모드의 체인 규칙 등 별도 구조로 관리되는 데이터까지 복사한다고 보장하지 않습니다.
+• 원본 Auto Seller의 내부 메서드에 Harmony 패치를 적용하므로 원본 모드 업데이트로 메서드 구조가 바뀌면 호환성 문제가 생길 수 있습니다.
+
+English
+A RimWorld 1.6 compatibility patch for Auto Seller. It extends the original mod rather than replacing it.
+
+[Features]
+• Relaxes player-home checks in selected Auto Seller map-component updates, rule-window initialization, map-generation/removal, and low-stack count paths so those operations are not restricted to player-home maps.
+• Preserves the active Auto Seller rule list around map loading, generation, and removal so rules can be carried over to a newly created map.
+• In Mod Settings, **Copy List** deep-copies the current map's ASRule entries into a saved temporary list. **Import List** deep-copies those entries into the current map's rule list; it appends rather than clearing existing rules.
+• Provides debug logging and the ASAITog setting.
+
+Auto Seller (Supes.AutoSeller.Core) and Harmony are required. The rule-copy feature handles ASRule entries; it does not guarantee copying separate chain-rule data. Because this patch targets internal methods in Auto Seller, compatibility may be affected by changes in the original mod.
+
+More details &amp; source code: https://github.com/RimWorldLilly/RWAutoSell_Patch#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.27</modVersion>
   <modDependencies>
-		<li>
-				<packageId>brrainz.harmony</packageId>
-				<displayName>Harmony</displayName>
-				<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-		</li>
-		<li>
-				<packageId>Supes.AutoSeller.Core</packageId>
-				<displayName>Auto Seller</displayName>
-				<steamWorkshopUrl>steam://url/CommunityFilePage/1440321094</steamWorkshopUrl>
-		</li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>Supes.AutoSeller.Core</packageId><displayName>Auto Seller</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/1440321094</steamWorkshopUrl></li>
   </modDependencies>
-	<loadAfter>
-      <li>Supes.AutoSeller.Core</li>
-      <li>brrainz.harmony</li>
-	</loadAfter>
+  <loadAfter><li>Supes.AutoSeller.Core</li><li>brrainz.harmony</li></loadAfter>
 </ModMetaData>
